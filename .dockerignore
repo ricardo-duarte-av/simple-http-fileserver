@@ -1,0 +1,5 @@
+.git
+.github
+.claude
+docker-compose.yaml
+*.md

@@ -1,0 +1,21 @@
+services:
+  fileserver:
+    image: ghcr.io/ricardo-duarte-av/simple-http-fileserver:latest
+    build: .            # `docker compose up --build` builds locally instead of pulling
+    container_name: fileserver
+    restart: unless-stopped
+    # The image runs as uid/gid 65532 by default; set this to an id that can
+    # read your shared directories.
+    user: "1000:1000"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+      # Mount each host directory you want to share (read-only), and list
+      # the in-container path under `shares:` in config.yaml.
+      - /srv/public:/data/public:ro
+      - /srv/media:/data/media:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

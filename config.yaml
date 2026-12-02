@@ -1,0 +1,27 @@
+# simple-http-fileserver configuration
+
+listen:
+  address: 0.0.0.0   # interface to bind (127.0.0.1 = local only)
+  port: 8080
+
+title: Files         # shown in the web UI header
+
+# Show/serve dotfiles (".git", ".env", ...). Hidden entries are also
+# excluded from ZIP downloads when this is false.
+show_hidden: false
+
+zip:
+  # deflate = smaller archives; store = no compression (fastest, best for
+  # media that is already compressed). Archives are always streamed:
+  # nothing is buffered in RAM or written to disk.
+  compression: deflate
+  level: 5           # deflate level, 1 (fastest) .. 9 (smallest)
+
+# Each share appears as a top-level folder in the web UI.
+# "name" is optional and defaults to the directory's basename.
+# Paths below are the in-container paths used by docker-compose.yaml.
+shares:
+  - name: Public
+    path: /data/public
+  - name: Media
+    path: /data/media
